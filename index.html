@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0066FF">
+    <title>CAYA STORE - Premium FF ID</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="ai.css">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="store.css">
+    <link rel="stylesheet" href="warna.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Library JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <!-- MARQUEE -->
+    <div class="marquee-container">
+        <div class="marquee-text">🚀 SELAMAT DATANG DI CAYA STORE • KUALITAS TERJAMIN • PROSES KILAT • HARGANYA TRANSPARAN 🛸</div>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo-container">
+            <canvas id="logo-3d"></canvas>
+            <div class="logo" id="logo-trigger">CAYA<span>.</span></div>
+        </div>
+        <nav class="top-nav" aria-label="Menu utama">
+            <a href="#/" data-k="home">Home</a>
+            <a href="https://cayadvl.netlify.app" data-devloy data-k="devloy">Devloy</a>
+            <a href="#/tentang" data-k="tentang">Tentang Kami</a>
+            <a href="#/kontak" data-k="kontak">Kontak</a>
+        </nav>
+        <div class="header-actions">
+            <a class="icon-btn desk-only" href="#/profil" aria-label="Profil"><i data-lucide="user"></i></a>
+            <button class="icon-btn only-mobile" id="menu-btn" type="button" aria-label="Buka menu"><i data-lucide="menu"></i></button>
+        </div>
+    </header>
+    <div id="mobile-menu">
+        <a href="#/">Home</a><a href="https://cayadvl.netlify.app" data-devloy>Devloy</a><a href="#/tentang">Tentang Kami</a><a href="#/kontak">Kontak</a><a href="#/profil">Profil</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main id="main-content">
+        
+        <!-- ================= HALAMAN 1: JUAL UID ================= -->
+        <div id="page-home" class="page active">
+            
+            <!-- HERO BANNER -->
+            <div class="hero-banner">
+                <div class="hero-content">
+                    <h1 class="gsap-title">Selamat Datang di <br><span>CAYA STORE</span></h1>
+                    <p class="gsap-text">Pusat UID Free Fire Cantik & Unik. Proses instan, harga bersahabat, dan stok selalu tersedia!</p>
+                </div>
+            </div>
+
+            <div class="promo">
+                <div><h3>Pilih UID favoritmu, pesan lewat WhatsApp</h3><p>Tekan tombol BELI pada UID pilihanmu, lalu konfirmasi langsung dengan admin.</p></div>
+                <a class="btn-gold" href="#" id="promo-go">Lihat UID</a>
+            </div>
+
+            <!-- KATALOG UID (SLIDER SWIPER) -->
+            <div class="section-title" id="katalog-section">
+                <h2>UID Server Indonesia</h2>
+                <p>Pilih UID yang kamu suka.</p>
+            </div>
+            
+            <!-- Grid UID: 2 kotak per baris -->
+            <div class="uid-grid" id="product-list">
+                <!-- Card produk otomatis -->
+            </div>
+
+            <!-- SECTION KEUNGGULAN -->
+            <div class="section-title mt-40">
+                <h2>Kenapa Memilih Kami?</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card motion-card">
+                    <div class="f-icon"><i data-lucide="zap"></i></div>
+                    <h3>Proses Kilat</h3>
+                    <p>Pesanan diproses dalam hitungan menit.</p>
+                </div>
+                <div class="feature-card motion-card">
+                    <div class="f-icon"><i data-lucide="shield-check"></i></div>
+                    <h3>Aman & Terpercaya</h3>
+                    <p>Ribuan transaksi sukses dengan rating tinggi.</p>
+                </div>
+                <div class="feature-card motion-card">
+                    <div class="f-icon"><i data-lucide="message-circle"></i></div>
+                    <h3>Support 24/7</h3>
+                    <p>Admin kami siap membantu Anda kapan saja.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ================= HALAMAN TENTANG KAMI ================= -->
+        <div id="page-tentang" class="page">
+            <nav class="crumb"><a href="#/">Beranda</a><span>›</span><b>Tentang Kami</b></nav>
+            <div class="section-title left"><h2>Tentang CAYA STORE</h2></div>
+            <div class="info-card glass">
+                <p>CAYA STORE adalah pusat UID Free Fire cantik dan unik. Proses cepat, harga bersahabat, dan stok yang selalu diperbarui.</p>
+                <h3>Yang kami utamakan</h3>
+                <ul><li>Kualitas terjamin</li><li>Proses kilat</li><li>Harga transparan</li></ul>
+                <h3>Cara memesan</h3>
+                <ul><li>Pilih UID di beranda, lalu tekan tombol BELI.</li><li>Konfirmasi pembelian, kamu akan diarahkan ke WhatsApp admin.</li><li>Kirim pesan yang sudah terisi ke admin. Pesanan dianggap selesai setelah admin mengonfirmasi.</li></ul>
+            </div>
+        </div>
+
+        <!-- ================= HALAMAN KONTAK ================= -->
+        <div id="page-kontak" class="page">
+            <nav class="crumb"><a href="#/">Beranda</a><span>›</span><b>Kontak</b></nav>
+            <div class="section-title left"><h2>Hubungi Kami</h2><p>Admin siap membantu lewat WhatsApp.</p></div>
+            <div class="contact-grid">
+                <a class="glass" id="kontak-wa" href="#" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>Chat WhatsApp Admin</a>
+                <a class="glass" href="https://whatsapp.com/channel/0029Vb8y9MAKmCPPVyoPzK2U" target="_blank" rel="noopener"><i data-lucide="megaphone"></i>Saluran WhatsApp</a>
+            </div>
+        </div>
+
+        <!-- ================= HALAMAN 3: PROFIL ================= -->
+        <div id="page-profile" class="page">
+            <div class="section-title">
+                <h2>Profil Pelanggan</h2>
+            </div>
+            <div class="profile-card">
+                <div class="avatar"><i data-lucide="user" style="width:40px;height:40px;stroke:#38BDF8;"></i></div>
+                <h3>Pelanggan CAYA</h3>
+                <p>Status: Member Reguler</p>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="https://whatsapp.com/channel/0029Vb8y9MAKmCPPVyoPzK2U" target="_blank" class="btn-wa-channel">Ikuti Saluran WhatsApp</a>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav" aria-label="Navigasi bawah">
+        <button class="nav-item active" type="button" data-nav="home" data-go="#/"><i data-lucide="rocket"></i><span>Beranda</span></button>
+        <a class="nav-item" href="https://cayadvl.netlify.app" data-devloy data-nav="devloy"><i data-lucide="zap"></i><span>Devloy</span></a>
+        <button class="nav-item" type="button" data-nav="kontak" data-go="#/kontak"><i data-lucide="message-circle"></i><span>Kontak</span></button>
+        <button class="nav-item" type="button" data-nav="profil" data-go="#/profil"><i data-lucide="user"></i><span>Profil</span></button>
+    </nav>
+
+    
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+    <script src="ai.js"></script>
+    <script src="store.js"></script>
+    <script src="sync.js"></script>
+</body>
+</html>

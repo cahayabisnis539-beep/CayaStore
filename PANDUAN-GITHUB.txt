@@ -1,0 +1,6 @@
+CAYA STORE (GitHub Pages)
+1. Di repo CayaStore: HAPUS islami.css dan islami.js (sudah tidak dipakai).
+2. Upload semua file di folder ini ke repo (timpa file lama). Jangan hapus file CNAME.
+3. config.js: isi CAYA_SYNC_URL dengan URL Web App Apps Script. DEVLOY_URL = alamat situs Devloy di Netlify.
+4. Cloudflare Worker AI: tambahkan domain tokomu ke ALLOWED_ORIGINS.
+Catatan: GitHub Pages hanya hosting statis. Devloy (key, deploy otomatis) butuh Netlify, jadi tetap di Netlify.

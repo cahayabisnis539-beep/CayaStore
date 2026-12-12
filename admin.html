@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#EAF6FF">
+<title>Admin CAYA STORE</title>
+<style>
+:root{--bg:#EAF6FF;--card:rgba(255,255,255,.88);--line:#CFE3F5;--tx:#0B2540;--mut:#5B7690;--p:#1677FF;--b:#38BDF8;--c:#0B7BD6;--r:#E11D48;--g:#12a35e}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 10% -10%,rgba(56,189,248,.4),transparent),radial-gradient(800px 500px at 100% 0,rgba(255,214,10,.35),transparent),var(--bg);color:var(--tx);min-height:100vh}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:22px;margin:0}h2{font-size:17px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;backdrop-filter:blur(10px);margin-bottom:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+input,textarea,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--tx);font:inherit}
+textarea{min-height:70px;resize:vertical}
+label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 14px;color:#fff;cursor:pointer;background:linear-gradient(90deg,var(--p),var(--b))}
+button.ghost{background:transparent;border:1px solid var(--line)}button.red{background:var(--r)}
+button:disabled{opacity:.5;cursor:wait}
+.acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}.item b{font-size:15px}.item small{color:var(--mut);display:block}
+.item .btns{display:flex;gap:6px;flex-shrink:0}.item button{padding:7px 11px;font-size:13px}
+.old{text-decoration:line-through;color:var(--mut);margin-left:6px}
+#login{max-width:380px;margin:12vh auto 0}
+.hide{display:none!important}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);padding:11px 18px;border-radius:12px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 20px rgba(11,37,64,.18);font-weight:600;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;z-index:9}
+#toast.on{opacity:1}#toast.ok{border-color:var(--g)}#toast.err{border-color:var(--r)}
+.mut{color:var(--mut);font-size:13px}
+</style>
+<style id="admin-warna">
+:root{--bg:#E3EEFF;--card:#fff;--line:#C9DCFF;--tx:#111827;--mut:#40536D;--p:#0066FF;--b:#0066FF;--c:#0049B3;--r:#E52525;--g:#00A044}
+body{background-color:#E3EEFF!important;background-image:radial-gradient(rgba(0,102,255,.16) 1.2px,transparent 1.4px),radial-gradient(700px 420px at 100% 0%,rgba(0,207,255,.30),transparent 65%),linear-gradient(180deg,#EDF4FF,#D9E8FF)!important;background-size:22px 22px,auto,auto!important;background-attachment:fixed}
+h1,h2{color:#111827}
+h1::after{content:"";display:block;width:80px;height:5px;border-radius:5px;margin-top:6px;background:linear-gradient(90deg,#0066FF,#00CFFF,#00D65A,#FFD600,#FF7200,#FF00A8)}
+.card{background:#fff!important;border:3px solid #0066FF!important;box-shadow:0 5px 0 #0049B3!important;backdrop-filter:none!important}
+.card:nth-of-type(3n+2){border-color:#9200FF!important;box-shadow:0 5px 0 #6A00BA!important}
+.card:nth-of-type(3n+3){border-color:#00D65A!important;box-shadow:0 5px 0 #00A044!important}
+label{color:#26364D;font-weight:700}
+input,textarea,select{border:2px solid #0066FF!important;color:#111827!important}
+input:focus,textarea:focus,select:focus{outline:3px solid rgba(0,207,255,.45);border-color:#9200FF!important}
+button{background:#0066FF!important;color:#fff!important;border:2px solid #111827!important;box-shadow:0 3px 0 #111827}
+button.ghost{background:#fff!important;color:#0049B3!important;border:2px solid #0066FF!important;box-shadow:none}
+button.red{background:#E52525!important;color:#fff!important}
+button#btn-ai{background:#FFD600!important;color:#111827!important;border:2px solid #111827!important}
+.old,.mut,.item small{color:#40536D}
+#toast{border:3px solid #0066FF}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div id="login" class="card">
+  <h1>Admin CAYA STORE</h1>
+  <p class="mut">Masukkan kunci admin (ADMIN_KEY dari Apps Script).</p>
+  <label for="kunci">Kunci admin</label>
+  <input id="kunci" type="password" autocomplete="current-password">
+  <div class="acts"><button id="btn-masuk" type="button">Masuk</button></div>
+  <p class="mut" id="login-info"></p>
+</div>
+
+<div id="app" class="hide">
+  <div class="top">
+    <h1>Dashboard Admin</h1>
+    <div class="acts" style="margin:0"><a href="index.html" style="color:var(--c);align-self:center">Lihat toko</a><button class="ghost" id="btn-keluar" type="button">Keluar</button></div>
+  </div>
+
+  <div class="tabs acts" style="margin:0 0 14px">
+    <button type="button" id="tab-produk" class="tabbtn on">Produk &amp; Harga</button>
+    <button type="button" id="tab-key" class="tabbtn ghost">Key Devloy</button>
+  </div>
+  <div id="sec-produk">
+  <div class="card">
+    <h2 id="form-judul">Tambah Produk</h2>
+    <div class="row">
+      <div><label for="f-nama">Nomor UID *</label><input id="f-nama" inputmode="numeric" maxlength="40"></div>
+      <div><label for="f-katalog">Kategori</label><input id="f-katalog" list="kat-list" maxlength="40" placeholder="Contoh: Cantik"><datalist id="kat-list"></datalist></div>
+    </div>
+    <div class="row">
+      <div><label for="f-harga">Harga (Rp) *</label><input id="f-harga" type="number" inputmode="numeric" min="1"></div>
+      <div><label for="f-asli">Harga sebelum diskon (Rp, opsional)</label><input id="f-asli" type="number" inputmode="numeric" min="0"></div>
+    </div>
+    <label for="f-desk">Deskripsi (opsional)</label>
+    <textarea id="f-desk" maxlength="300"></textarea>
+    <label for="f-foto">Link foto https (opsional, satu per baris)</label>
+    <textarea id="f-foto" placeholder="https://..."></textarea>
+    <div class="acts">
+      <button id="btn-simpan" type="button">Simpan</button>
+      <button class="ghost" id="btn-ai" type="button">✨ Buat Deskripsi dengan AI</button>
+      <button class="ghost hide" id="btn-batal" type="button">Batal edit</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="top" style="margin-bottom:6px"><h2 style="margin:0">Daftar Produk (<span id="jml">0</span>)</h2><div style="flex:1;max-width:260px"><input id="cari" type="search" placeholder="Cari UID / kategori"></div></div>
+    <div id="daftar"></div>
+  </div>
+
+  <div class="card">
+    <h2>Atur Harga Massal</h2>
+    <p class="mut">Ubah harga semua UID dalam satu kategori sekaligus.</p>
+    <div class="row">
+      <div><label for="m-kat">Kategori</label><select id="m-kat"></select></div>
+      <div><label for="m-harga">Harga baru (Rp)</label><input id="m-harga" type="number" inputmode="numeric" min="1"></div>
+    </div>
+    <div class="acts"><button id="btn-massal" type="button">Terapkan harga</button></div>
+  </div>
+  </div>
+
+  <div id="sec-key" class="hide">
+    <div class="card">
+      <h2>Key Devloy</h2>
+      <p class="mut">Ambil key baru, salin, cabut, atau hapus key. Masuk dengan password admin Devloy (terpisah dari kunci admin toko).</p>
+      <iframe id="key-frame" title="Admin key Devloy" style="width:100%;height:1100px;border:2px solid #0066FF;border-radius:14px;background:#fff" loading="lazy"></iframe>
+      <div class="acts"><a id="key-open" href="#" target="_blank" rel="noopener" style="color:#0049B3;font-weight:700">Buka di tab baru</a></div>
+    </div>
+  </div>
+</div>
+</div>
+<div id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script>
+(function(){
+'use strict';
+var URL_API = window.CAYA_SYNC_URL || '';
+var AI_URL = 'https://caya-ai.intulboti.workers.dev';
+var $ = function(s){return document.querySelector(s)};
+var kunci = '', list = [], editNama = null, tmr;
+
+function toast(t, t2){var e=$('#toast');e.textContent=t;e.className='on '+(t2||'');clearTimeout(tmr);tmr=setTimeout(function(){e.className=''},2600)}
+function rp(n){return 'Rp '+Number(n).toLocaleString('id-ID')}
+function simpanKunci(k){try{sessionStorage.setItem('cayaAdminKey',k)}catch(e){}}
+function ambilKunci(){try{return sessionStorage.getItem('cayaAdminKey')||''}catch(e){return ''}}
+
+function post(body){
+  return fetch(URL_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})
+    .then(function(r){return r.json()});
+}
+function muat(){
+  return fetch(URL_API,{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+    if(!d||!d.ok) throw new Error('baca');
+    list = d.produk||[];
+  });
+}
+function kirim(pesan){
+  var b=$('#btn-simpan');b.disabled=true;
+  return post({kunci:kunci,produk:list}).then(function(d){
+    if(d&&d.ok){toast(pesan||'Tersimpan di server','ok');return true}
+    toast((d&&d.error)||'Gagal menyimpan','err');return false;
+  }).catch(function(){toast('Tidak bisa menghubungi server','err');return false})
+  .then(function(ok){b.disabled=false;return ok});
+}
+
+function render(){
+  var q=$('#cari').value.trim().toLowerCase(), box=$('#daftar');
+  box.textContent='';
+  var kats={};
+  list.forEach(function(p){if(p.katalog)kats[p.katalog]=1});
+  var dl=$('#kat-list');dl.textContent='';
+  Object.keys(kats).forEach(function(k){var o=document.createElement('option');o.value=k;dl.appendChild(o)});
+  var ms=$('#m-kat'),mv=ms.value;ms.textContent='';var o0=document.createElement('option');o0.value='';o0.textContent='Pilih kategori';ms.appendChild(o0);
+  Object.keys(kats).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k;ms.appendChild(o)});ms.value=mv;
+  var tampil=list.filter(function(p){return !q||(p.nama+' '+(p.katalog||'')).toLowerCase().indexOf(q)>-1});
+  $('#jml').textContent=list.length;
+  if(!tampil.length){var m=document.createElement('p');m.className='mut';m.textContent=list.length?'Tidak ada yang cocok.':'Belum ada produk.';box.appendChild(m);return}
+  tampil.forEach(function(p){
+    var it=document.createElement('div');it.className='item';
+    var l=document.createElement('div');
+    var b=document.createElement('b');b.textContent='UID '+p.nama;
+    var h=document.createElement('span');h.style.marginLeft='8px';h.textContent=rp(p.harga);
+    b.appendChild(h);
+    if(p.hargaAsli>p.harga){var o=document.createElement('span');o.className='old';o.textContent=rp(p.hargaAsli);b.appendChild(o)}
+    var s=document.createElement('small');s.textContent=(p.katalog||'Tanpa kategori')+(p.deskripsi?' - '+p.deskripsi:'');
+    l.appendChild(b);l.appendChild(s);
+    var bt=document.createElement('div');bt.className='btns';
+    var hb=document.createElement('button');hb.className='ghost';hb.type='button';hb.textContent='Harga';hb.onclick=function(){ubahHarga(p)};
+    var e=document.createElement('button');e.className='ghost';e.type='button';e.textContent='Edit';e.onclick=function(){mulaiEdit(p)};
+    var d=document.createElement('button');d.className='red';d.type='button';d.textContent='Hapus';d.onclick=function(){hapus(p)};
+    bt.appendChild(hb);bt.appendChild(e);bt.appendChild(d);
+    it.appendChild(l);it.appendChild(bt);box.appendChild(it);
+  });
+}
+
+function resetForm(){
+  editNama=null;['#f-nama','#f-katalog','#f-harga','#f-asli','#f-desk','#f-foto'].forEach(function(s){$(s).value=''});
+  $('#f-nama').disabled=false;$('#form-judul').textContent='Tambah Produk';$('#btn-batal').classList.add('hide');
+}
+function mulaiEdit(p){
+  editNama=p.nama;$('#f-nama').value=p.nama;$('#f-nama').disabled=true;
+  $('#f-katalog').value=p.katalog||'';$('#f-harga').value=p.harga;$('#f-asli').value=p.hargaAsli||'';
+  $('#f-desk').value=p.deskripsi||'';$('#f-foto').value=(p.foto||[]).join('\n');
+  $('#form-judul').textContent='Edit UID '+p.nama;$('#btn-batal').classList.remove('hide');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function simpan(){
+  var nama=$('#f-nama').value.trim(), harga=Math.round(Number($('#f-harga').value));
+  var asli=Math.round(Number($('#f-asli').value))||0;
+  if(!nama){toast('Nomor UID wajib diisi','err');return}
+  if(!(harga>0)){toast('Harga harus lebih dari 0','err');return}
+  if(asli&&asli<=harga){toast('Harga sebelum diskon harus lebih besar dari harga jual','err');return}
+  var foto=$('#f-foto').value.split('\n').map(function(x){return x.trim()}).filter(Boolean);
+  for(var i=0;i<foto.length;i++){if(!/^https:\/\/\S+$/.test(foto[i])){toast('Link foto harus diawali https://','err');return}}
+  if(editNama===null&&list.some(function(p){return p.nama===nama})){toast('UID ini sudah ada','err');return}
+  var data={nama:nama,harga:harga,katalog:$('#f-katalog').value.trim()||'INDO'};
+  var dk=$('#f-desk').value.trim();if(dk)data.deskripsi=dk;
+  if(asli)data.hargaAsli=asli;if(foto.length)data.foto=foto;
+  var cadangan=list.slice();
+  if(editNama===null){data.dibuat=Date.now();list.push(data)}
+  else{list=list.map(function(p){if(p.nama!==editNama)return p;if(p.dibuat)data.dibuat=p.dibuat;return data})}
+  kirim(editNama===null?'Produk ditambahkan':'Produk diperbarui').then(function(ok){
+    if(ok)resetForm();else list=cadangan;render();
+  });
+}
+function ubahHarga(p){
+  var v=prompt('Harga baru untuk UID '+p.nama+' (Rp):',p.harga);
+  if(v===null)return;
+  var h=Math.round(Number(String(v).replace(/[^\d]/g,'')));
+  if(!(h>0)){toast('Harga harus lebih dari 0','err');return}
+  var cadangan=list.map(function(x){return Object.assign({},x)});
+  p.harga=h;if(p.hargaAsli&&p.hargaAsli<=h)delete p.hargaAsli;
+  kirim('Harga diperbarui').then(function(ok){if(!ok)list=cadangan;render()});
+}
+function hargaMassal(){
+  var k=$('#m-kat').value,h=Math.round(Number($('#m-harga').value));
+  if(!k){toast('Pilih kategori dulu','err');return}
+  if(!(h>0)){toast('Harga harus lebih dari 0','err');return}
+  var n=list.filter(function(p){return (p.katalog||'')===k}).length;
+  if(!n||!confirm('Ubah harga '+n+' UID kategori "'+k+'" menjadi '+rp(h)+'?'))return;
+  var cadangan=list.map(function(x){return Object.assign({},x)});
+  list.forEach(function(p){if((p.katalog||'')===k){p.harga=h;if(p.hargaAsli&&p.hargaAsli<=h)delete p.hargaAsli}});
+  kirim('Harga '+n+' UID diperbarui').then(function(ok){if(!ok)list=cadangan;render()});
+}
+function hapus(p){
+  if(!confirm('Hapus UID '+p.nama+'?'))return;
+  var cadangan=list.slice();
+  list=list.filter(function(x){return x.nama!==p.nama});
+  kirim('Produk dihapus').then(function(ok){if(!ok)list=cadangan;render()});
+}
+
+function aiDesk(){
+  var nama=$('#f-nama').value.trim(),harga=$('#f-harga').value.trim();
+  if(!nama||!harga){toast('Isi UID dan harga dulu','err');return}
+  var b=$('#btn-ai');b.disabled=true;
+  fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'deskripsi',messages:[{role:'user',content:'UID: '+nama+'\nHarga: Rp '+harga+'\nKategori: '+($('#f-katalog').value.trim()||'INDO')}]})})
+  .then(function(r){return r.json()}).then(function(d){
+    if(d.reply){$('#f-desk').value=d.reply.replace(/^["']|["']$/g,'').slice(0,300);toast('Deskripsi dibuat','ok')}
+    else toast(d.error||'AI gagal','err');
+  }).catch(function(){toast('AI tidak dapat dihubungi','err')}).then(function(){b.disabled=false});
+}
+
+function masuk(k){
+  if(!URL_API){$('#login-info').textContent='config.js belum diisi URL Web App.';return}
+  var b=$('#btn-masuk');b.disabled=true;$('#login-info').textContent='Memeriksa...';
+  post({kunci:k,aksi:'cek'}).then(function(d){
+    if(!d||!d.ok){$('#login-info').textContent=(d&&d.error)||'Gagal masuk';try{sessionStorage.removeItem('cayaAdminKey')}catch(e){}return}
+    kunci=k;simpanKunci(k);return muat().then(function(){
+      $('#login').classList.add('hide');$('#app').classList.remove('hide');$('#kunci').value='';$('#login-info').textContent='';render();
+    });
+  }).catch(function(){$('#login-info').textContent='Tidak bisa menghubungi server.'})
+  .then(function(){b.disabled=false});
+}
+function keluar(){kunci='';list=[];try{sessionStorage.removeItem('cayaAdminKey')}catch(e){}
+  $('#app').classList.add('hide');$('#login').classList.remove('hide');resetForm()}
+
+$('#btn-masuk').onclick=function(){var k=$('#kunci').value;if(k)masuk(k)};
+$('#kunci').addEventListener('keydown',function(e){if(e.key==='Enter'){var k=this.value;if(k)masuk(k)}});
+$('#btn-keluar').onclick=keluar;$('#btn-simpan').onclick=simpan;$('#btn-batal').onclick=resetForm;
+$('#btn-ai').onclick=aiDesk;$('#cari').addEventListener('input',render);
+$('#btn-massal').onclick=hargaMassal;
+$('#key-open').href=devloyUrl()+'/admin.html';
+function devloyUrl(){return String(window.DEVLOY_URL||'').replace(/\/+$/,'')}
+function tab(key){
+  $('#sec-produk').classList.toggle('hide',key);$('#sec-key').classList.toggle('hide',!key);
+  $('#tab-produk').classList.toggle('ghost',key);$('#tab-key').classList.toggle('ghost',!key);
+  if(key){var f=$('#key-frame');if(!f.getAttribute('src'))f.setAttribute('src',devloyUrl()+'/admin.html')}
+}
+$('#tab-produk').onclick=function(){tab(false)};$('#tab-key').onclick=function(){tab(true)};
+var k0=ambilKunci();if(k0)masuk(k0);
+})();
+</script>
+</body>
+</html>

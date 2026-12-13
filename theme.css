@@ -1,0 +1,127 @@
+/* ===== TEMA CERAH: biru muda + kuning cerah + putih ===== */
+:root {
+    --bg-main: #EAF6FF;      /* biru muda sangat lembut */
+    --bg-sec: #FFFFFF;       /* kartu putih */
+    --blue-sky: #0B7BD6;     /* biru untuk teks/aksen (kontras di atas putih) */
+    --emerald: #1677FF;      /* biru utama */
+    --text-dark: #0B2540;    /* teks navy */
+    --muted: #5B7690;
+    --line: #CFE3F5;
+    --panel2: #E3F2FD;
+    --yellow: #FFD60A;       /* kuning cerah */
+    --yellow-soft: #FFF4BF;
+    --grad: linear-gradient(135deg, #1677FF 0%, #38BDF8 100%);
+    --glow: 0 6px 22px rgba(22, 119, 255, .18);
+}
+
+body { background-color: var(--bg-main); color: var(--text-dark); }
+body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+        radial-gradient(circle at 8% 6%, rgba(56, 189, 248, .35), transparent 42%),
+        radial-gradient(circle at 95% 12%, rgba(255, 214, 10, .30), transparent 38%),
+        radial-gradient(circle at 80% 95%, rgba(22, 119, 255, .14), transparent 42%);
+}
+
+/* Marquee & header */
+.marquee-container { background: var(--yellow); color: #4a3b00; border-bottom: 1px solid #e8bf00; font-weight: 700; }
+header { background: rgba(255, 255, 255, .88); box-shadow: 0 1px 0 var(--line); }
+.logo { color: var(--text-dark); }
+.logo span { color: var(--emerald); }
+
+/* Hero */
+.hero-banner {
+    background: linear-gradient(135deg, #D6EEFF, #FFF4BF);
+    border: 1px solid var(--line); box-shadow: var(--glow);
+}
+.hero-banner h1 { color: var(--text-dark); }
+.hero-banner h1 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-banner p { color: #3d5a75; opacity: 1; }
+.section-title h2 { color: var(--text-dark); }
+.section-title p { color: var(--muted); }
+
+/* Input & pilihan */
+.search-filter input, .search-filter select,
+#page-islami input, #page-islami select, .ai-form input {
+    background: #fff; color: var(--text-dark); border: 1px solid var(--line);
+}
+input::placeholder, textarea::placeholder { color: #8aa3b8; }
+option { background: #fff; color: var(--text-dark); }
+.search-filter input:focus, .search-filter select:focus, #page-islami input:focus, #page-islami select:focus,
+.ai-form input:focus { border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(22, 119, 255, .15); }
+
+/* Kartu UID (beranda) */
+@keyframes antigrav { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.uid-item { animation: antigrav 6s ease-in-out infinite; }
+.uid-item:nth-child(2n) { animation-duration: 7s; animation-delay: -1.4s; }
+.uid-item:nth-child(3n) { animation-duration: 6.5s; animation-delay: -2.6s; }
+.card-pidz {
+    background: #fff; border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(22, 119, 255, .12);
+}
+.badge-kategori { background: var(--emerald); color: #fff; border: 0; }
+.badge-harga { background: var(--yellow); color: #4a3b00; border: 0; }
+.uid-box { background: var(--bg-main); border: 1px solid var(--line); }
+.uid-label { color: var(--blue-sky); }
+.uid-number { color: var(--text-dark); }
+.price-label { color: var(--muted); }
+.price-value { color: var(--blue-sky); text-shadow: none; }
+.uid-desc { color: var(--muted); }
+.btn-buy-pidz { background: var(--grad); color: #fff; border: none; box-shadow: 0 6px 16px rgba(22, 119, 255, .3); }
+.btn-buy-pidz:active { transform: scale(.97); }
+
+/* Keunggulan & profil */
+.feature-card, .profile-card { background: #fff; border: 1px solid var(--line); box-shadow: 0 4px 16px rgba(22, 119, 255, .08); }
+.feature-card h3, .profile-card h3 { color: var(--text-dark); }
+.feature-card p { color: var(--muted); }
+.f-icon { color: var(--emerald); }
+.profile-card p { color: var(--blue-sky); }
+.avatar { background: var(--panel2); }
+.btn-wa-channel { background: var(--grad); color: #fff; }
+
+/* Navigasi bawah */
+.bottom-nav { background: rgba(255, 255, 255, .95); backdrop-filter: blur(10px); box-shadow: 0 -1px 0 var(--line); border-top: 0; }
+.nav-item { color: #7d95ab; }
+.nav-item svg { stroke: #7d95ab; }
+.nav-item.active { color: var(--emerald); }
+.nav-item.active svg { stroke: var(--emerald); }
+
+/* Islami */
+#page-islami .isl-hijri { color: var(--blue-sky); }
+.isl-muted, .ai-note { color: var(--muted); }
+.isl-tab { background: #fff; color: var(--text-dark); border: 1px solid var(--line); box-shadow: none; }
+.isl-tab.on { background: var(--grad); color: #fff; border-color: transparent; box-shadow: var(--glow); }
+.isl-card, #isl-tanya .ai-box { background: #fff; border: 1px solid var(--line); box-shadow: none; }
+.isl-card h3 { color: var(--text-dark); }
+.isl-btn { background: var(--grad); color: #fff; }
+.isl-btn.alt { background: var(--panel2); color: var(--blue-sky); }
+.isl-t { background: var(--panel2); }
+.isl-t span { color: var(--muted); }
+.isl-t b { color: var(--text-dark); }
+.isl-t.next { outline: 2px solid var(--yellow); box-shadow: 0 0 14px rgba(255, 214, 10, .5); background: var(--yellow-soft); }
+.isl-count { color: var(--blue-sky); }
+.isl-item { background: #fff; border: 1px solid var(--line); box-shadow: none; }
+.isl-item:hover { border-color: var(--emerald); box-shadow: var(--glow); }
+.isl-num, .isl-tag { background: var(--panel2); color: var(--blue-sky); }
+.isl-ayah { border-bottom: 1px solid var(--line); }
+.isl-err, .ai-err { background: #ffe3e6; color: #a3162b; }
+
+/* Chat AI */
+@keyframes denyut { 0%, 100% { box-shadow: 0 4px 14px rgba(22, 119, 255, .35); } 50% { box-shadow: 0 4px 26px rgba(255, 214, 10, .8); } }
+#ai-fab { background: var(--grad); border: none; box-shadow: 0 4px 14px rgba(22, 119, 255, .35); animation: denyut 3.5s ease-in-out infinite; }
+#ai-fab:active { transform: scale(.94); }
+#ai-panel { background: #fff; border: 1px solid var(--line); box-shadow: 0 10px 40px rgba(11, 37, 64, .22); }
+.ai-head { background: var(--yellow-soft); border-bottom: 1px solid var(--line); color: var(--text-dark); }
+.ai-bot { background: var(--panel2); color: var(--text-dark); }
+.ai-user { background: var(--grad); color: #fff; }
+.ai-form { border-top: 1px solid var(--line); }
+.ai-form button { background: var(--grad); }
+
+/* Pop-up SweetAlert */
+.swal2-popup { background: #fff !important; color: var(--text-dark) !important; border: 1px solid var(--line); }
+.swal2-title, .swal2-html-container { color: var(--text-dark) !important; }
+.swal2-input { background: #fff !important; color: var(--text-dark) !important; border: 1px solid var(--line) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+    .uid-item, #ai-fab { animation: none; }
+}
